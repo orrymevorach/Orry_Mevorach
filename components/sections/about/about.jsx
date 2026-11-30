@@ -6,6 +6,7 @@ import useIsVisible from 'hooks/useIsVisible/useIsVisible';
 import { VisibleSectionContext } from 'context/visibleSectionContext';
 import { s3 } from 'utils/constants';
 import { ScreenWidthContext } from 'context/screenWidthContext';
+import Image from 'next/image';
 
 export default function About() {
   const { isDesktop } = useContext(ScreenWidthContext);
@@ -26,7 +27,16 @@ export default function About() {
       classNames={styles.about}
     >
       <div className={styles['image-container']}>
-        <img src={`${s3}/skateboard.png`} alt="" />
+        {/* Decorative image, so alt is empty and screen readers skip it. The
+            container is 250px wide, or 150px on mobile, so the browser only
+            downloads a version that size. */}
+        <Image
+          src={`${s3}/skateboard.png`}
+          alt=""
+          width={792}
+          height={2100}
+          sizes="(max-width: 850px) 150px, 250px"
+        />
       </div>
       <div className={styles.textContainer} ref={ref}>
         <h2 className={styles.title}>Hey, I&apos;m Orry!</h2>

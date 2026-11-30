@@ -13,7 +13,7 @@
   }
 }
 
-#nav-icon {
+.nav-icon {
   width: 40px;
   height: 45px;
   position: relative;
@@ -29,7 +29,7 @@
   cursor: pointer;
 }
 
-#nav-icon span {
+.nav-icon span {
   display: block;
   position: absolute;
   height: 3px;
@@ -50,40 +50,40 @@
 
 /* Icon 3 */
 $spacingMultiple: 12;
-#nav-icon span:nth-child(1) {
+.nav-icon span:nth-child(1) {
   top: 0px;
 }
 
-#nav-icon span:nth-child(2),
-#nav-icon span:nth-child(3) {
+.nav-icon span:nth-child(2),
+.nav-icon span:nth-child(3) {
   top: $spacingMultiple * 1px;
 }
 
-#nav-icon span:nth-child(4) {
+.nav-icon span:nth-child(4) {
   top: $spacingMultiple * 2px;
 }
 
-#nav-icon.open span:nth-child(1) {
+.nav-icon.open span:nth-child(1) {
   top: 18px;
   width: 0%;
   left: 50%;
 }
 
-#nav-icon.open span:nth-child(2) {
+.nav-icon.open span:nth-child(2) {
   -webkit-transform: rotate(45deg);
   -moz-transform: rotate(45deg);
   -o-transform: rotate(45deg);
   transform: rotate(45deg);
 }
 
-#nav-icon.open span:nth-child(3) {
+.nav-icon.open span:nth-child(3) {
   -webkit-transform: rotate(-45deg);
   -moz-transform: rotate(-45deg);
   -o-transform: rotate(-45deg);
   transform: rotate(-45deg);
 }
 
-#nav-icon.open span:nth-child(4) {
+.nav-icon.open span:nth-child(4) {
   top: 18px;
   width: 0%;
   left: 50%;

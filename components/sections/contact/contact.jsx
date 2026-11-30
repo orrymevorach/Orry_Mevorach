@@ -27,6 +27,7 @@ export default function Contact() {
   const { setSectionInViewport } = useContext(VisibleSectionContext);
 
   const [isLoading, setIsLoading] = useState(false);
+  const [sendErrorMessage, setSendErrorMessage] = useState('');
   const [honeypotValue, setHoneypotValue] = useState('');
   // The time the form first rendered in the visitor's browser. The server rejects
   // submissions sent within a few seconds of this, which only a bot can do.
@@ -56,6 +57,7 @@ export default function Contact() {
 
   const handleSubmit = async () => {
     setIsLoading(true);
+    setSendErrorMessage('');
 
     const fields = {
       Name: state.name,
@@ -63,11 +65,23 @@ export default function Contact() {
       Message: state.message,
     };
 
-    await sendContactFormSubmission({
+    const sendResult = await sendContactFormSubmission({
       fields,
       honeypotValue,
       formRenderedAt: formRenderedAtRef.current,
     });
+
+    // When the email was not sent, keep the visitor on the form with their
+    // name, email and message still filled in, and tell them it failed, instead
+    // of showing the thank-you message for a message that never arrived.
+    if (sendResult.error) {
+      const errorMessage = sendResult.isRateLimited
+        ? 'You have sent several messages in a short time. Please wait a few minutes and try again.'
+        : 'Sorry, your message did not send. Please try again in a few minutes.';
+      setSendErrorMessage(errorMessage);
+      setIsLoading(false);
+      return;
+    }
 
     dispatch({ type: actions.SET_STAGE, stage: stages.CONFIRMATION });
     setIsLoading(false);
@@ -119,6 +133,11 @@ export default function Contact() {
           </p>
 
           <div className={styles['contact-form']} ref={ref}>
+            {sendErrorMessage && (
+              <p className={styles['send-error-message']} role="alert">
+                {sendErrorMessage}
+              </p>
+            )}
             <SubmissionForm
               formConfig={formConfig}
               handleSubmit={handleSubmit}

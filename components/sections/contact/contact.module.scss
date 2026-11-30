@@ -76,6 +76,13 @@
     }
   }
 
+  .send-error-message {
+    color: variables.$lightYellow;
+    font-family: variables.$fontSecondary;
+    text-align: center;
+    margin: 0 0 20px;
+  }
+
   .footer-email-sent-paragraph {
     color: white;
     text-align: center;

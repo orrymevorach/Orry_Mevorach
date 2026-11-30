@@ -2,6 +2,8 @@ import React, { useContext, useRef, useEffect } from 'react';
 import Section from 'components/shared/section';
 import styles from './technology.module.scss';
 import clsx from 'clsx';
+import Image from 'next/image';
+import { s3 } from 'utils/constants';
 import {
   AirtableIcon,
   ApolloIcon,
@@ -103,9 +105,11 @@ export default function Technology() {
           <Icon
             skill="React Testing Library"
             Svg={() => (
-              <img
-                src="https://orry-mevorach.s3.ca-central-1.amazonaws.com/rtl.png"
+              <Image
+                src={`${s3}/rtl.png`}
                 alt="React Testing Library"
+                width={35}
+                height={35}
               />
             )}
           />
