@@ -99,7 +99,7 @@ export default function PortfolioPiece({
         >
           <Image
             src={`https:${image.fields.file.url}`}
-            alt={image.fields.file.title}
+            alt={`Screenshot of ${title}`}
             width={image.fields.file.details.image.width}
             height={image.fields.file.details.image.height}
           />

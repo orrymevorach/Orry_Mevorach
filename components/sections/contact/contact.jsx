@@ -65,8 +65,6 @@ export default function Contact() {
 
     await sendContactFormSubmission({
       fields,
-      subject: 'New Portfolio Site Submission',
-      title: 'Portfolio Site Submission',
       honeypotValue,
       formRenderedAt: formRenderedAtRef.current,
     });

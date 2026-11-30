@@ -1,4 +1,3 @@
-// pages/api/contact.js
 import nodemailer from 'nodemailer';
 
 const transporter = nodemailer.createTransport({
@@ -10,11 +9,57 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+// The email subject and heading are set here, not by the browser, so a request
+// posted straight to this route cannot change what the email says it is.
+const EMAIL_SUBJECT = 'New Portfolio Site Submission';
+const EMAIL_HEADING = 'Portfolio Site Submission';
+
+const isDevelopment = process.env.NODE_ENV === 'development';
+
+// The local dev server is only allowed while running `next dev`, so the live
+// route does not accept requests from pages served on a visitor's own machine.
 const allowedOrigins = [
   'https://orrymevorach.com',
   'https://www.orrymevorach.com',
-  'http://localhost:3000',
+  ...(isDevelopment ? ['http://localhost:3000'] : []),
 ];
+
+// Each visitor IP address can send this many submissions per window. Counts are
+// kept in this server instance's memory, so they reset when the instance
+// restarts, and serverless hosts may run several instances with separate counts.
+// This limits a single script hammering the route, not a distributed attack.
+const MAXIMUM_SUBMISSIONS_PER_WINDOW = 5;
+const RATE_LIMIT_WINDOW_MILLISECONDS = 10 * 60 * 1000;
+const submissionTimestampsByIp = new Map();
+
+function getClientIp(req) {
+  const forwardedFor = req.headers['x-forwarded-for'];
+  const firstForwardedIp = String(forwardedFor || '')
+    .split(',')[0]
+    .trim();
+  return firstForwardedIp || req.socket?.remoteAddress || 'unknown';
+}
+
+// Records this submission attempt and returns true when the IP address has
+// already used up its submissions for the current window.
+function isRateLimited(clientIp) {
+  const now = Date.now();
+  const windowStart = now - RATE_LIMIT_WINDOW_MILLISECONDS;
+
+  // Drop timestamps older than the window for every IP address, so the map
+  // does not keep growing for addresses that stopped sending.
+  for (const [ip, timestamps] of submissionTimestampsByIp) {
+    const recentTimestamps = timestamps.filter(time => time > windowStart);
+    if (recentTimestamps.length === 0) submissionTimestampsByIp.delete(ip);
+    else submissionTimestampsByIp.set(ip, recentTimestamps);
+  }
+
+  const recentTimestamps = submissionTimestampsByIp.get(clientIp) || [];
+  const hasReachedLimit =
+    recentTimestamps.length >= MAXIMUM_SUBMISSIONS_PER_WINDOW;
+  submissionTimestampsByIp.set(clientIp, [...recentTimestamps, now]);
+  return hasReachedLimit;
+}
 
 function getCorsHeaders(origin) {
   if (origin && !allowedOrigins.includes(origin)) return null;
@@ -120,8 +165,20 @@ export default async function handler(req, res) {
     return;
   }
 
+  // Reject the request before any spam checks or email sending when this IP
+  // address has sent too many submissions recently. Every attempt counts,
+  // including ones later skipped as spam.
+  const clientIp = getClientIp(req);
+  if (isRateLimited(clientIp)) {
+    console.info('Rejected contact form submission: rate limit reached');
+    res
+      .status(429)
+      .json({ error: 'Too many submissions. Please try again later.' });
+    return;
+  }
+
   try {
-    const { fields, subject, title, honeypotValue, formRenderedAt } = req.body;
+    const { fields, honeypotValue, formRenderedAt } = req.body;
 
     if (!fields || typeof fields !== 'object') {
       res.status(400).json({ error: 'Invalid or missing fields' });
@@ -150,7 +207,7 @@ export default async function handler(req, res) {
     const htmlBody = `
       <div style="width:550px;margin:0 auto;display:block">
         <h2 style="font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:24px">
-          ${escapeHtml(title || 'New Portfolio Site Submission')}
+          ${EMAIL_HEADING}
         </h2>
         ${fieldData}
         <img 
@@ -161,10 +218,10 @@ export default async function handler(req, res) {
       </div>
     `;
 
-    const info = await transporter.sendMail({
+    await transporter.sendMail({
       from: 'Orry Mevorach <noreply@orrymevorach.com>',
       to: 'orry.mevorach@gmail.com',
-      subject: subject || 'Portfolio Site Submission',
+      subject: EMAIL_SUBJECT,
       html: htmlBody,
     });
 

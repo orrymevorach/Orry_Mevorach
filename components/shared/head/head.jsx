@@ -26,11 +26,12 @@ export default function Head({ title = '' }) {
         href="https://orry-mevorach.s3.ca-central-1.amazonaws.com/smiley.png"
       />
 
-      {/* Icon library stylesheet */}
+      {/* Icon library stylesheet, pinned to an exact version so a new release
+          on the CDN cannot change the site without a code change */}
       <link
         rel="stylesheet"
         type="text/css"
-        href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+        href="https://cdn.jsdelivr.net/npm/devicon@2.18.0/devicon.min.css"
       />
     </NextHead>
   );

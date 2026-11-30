@@ -2,6 +2,9 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": false,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -13,17 +16,17 @@
     "@contentful/rich-text-react-renderer": "^16.2.2",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
-    "@fortawesome/fontawesome-svg-core": "^6.1.1",
-    "@fortawesome/free-brands-svg-icons": "^6.1.1",
-    "@fortawesome/free-regular-svg-icons": "^6.1.1",
-    "@fortawesome/free-solid-svg-icons": "^6.1.1",
+    "@fortawesome/fontawesome-svg-core": "^6.7.2",
+    "@fortawesome/free-brands-svg-icons": "^6.7.2",
+    "@fortawesome/free-regular-svg-icons": "^6.7.2",
+    "@fortawesome/free-solid-svg-icons": "^6.7.2",
     "@fortawesome/react-fontawesome": "^0.2.6",
     "@mui/material": "^5.18.0",
     "@tsparticles/react": "^3.0.0",
-    "@tsparticles/slim": "^3.4.0",
+    "@tsparticles/slim": "^3.9.1",
     "aos": "^2.3.4",
     "clsx": "^1.2.1",
-    "contentful": "^10.11.6",
+    "contentful": "^10.15.1",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
     "next": "^16.4.6",
@@ -31,7 +34,6 @@
     "nodemailer": "^10.6.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sass": "^1.52.1",
-    "tsparticles": "^3.4.0"
+    "sass": "^1.108.2"
   }
 }
