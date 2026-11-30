@@ -1,0 +1,10 @@
+// Move the trap field off screen instead of using display: none, because some
+// bots skip inputs that are display: none but still fill inputs positioned off screen.
+.honeypot-field {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

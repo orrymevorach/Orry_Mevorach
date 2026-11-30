@@ -12,6 +12,7 @@ export default function SubmissionForm({
   labelClassNames = '',
   inputContainerClassNames = '',
   buttonClassNames = '',
+  children = null,
 }) {
   const handleSubmitForm = e => {
     e.preventDefault();
@@ -35,6 +36,8 @@ export default function SubmissionForm({
           />
         );
       })}
+
+      {children}
 
       <Button
         // classNames={clsx(styles.submitButton, buttonClassNames)}

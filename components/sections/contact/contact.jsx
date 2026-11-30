@@ -8,6 +8,7 @@ import SubmissionForm from 'components/shared/submission-form/submission-form';
 import useContactFormReducer from 'components/shared/submission-form/useContactForm';
 import { sendContactFormSubmission } from 'lib/mailgun';
 import Loader from 'components/shared/loader';
+import HoneypotField from 'components/shared/honeypot-field';
 
 const SuccessMessage = ({ ref }) => {
   return (
@@ -26,6 +27,10 @@ export default function Contact() {
   const { setSectionInViewport } = useContext(VisibleSectionContext);
 
   const [isLoading, setIsLoading] = useState(false);
+  const [honeypotValue, setHoneypotValue] = useState('');
+  // The time the form first rendered in the visitor's browser. The server rejects
+  // submissions sent within a few seconds of this, which only a bot can do.
+  const formRenderedAtRef = useRef(Date.now());
 
   const initialState = {
     name: '',
@@ -56,6 +61,8 @@ export default function Contact() {
       fields,
       subject: 'New Portfolio Site Submission',
       title: 'Portfolio Site Submission',
+      honeypotValue,
+      formRenderedAt: formRenderedAtRef.current,
     });
 
     dispatch({ type: actions.SET_STAGE, stage: stages.CONFIRMATION });
@@ -114,7 +121,12 @@ export default function Contact() {
               isLoading={isLoading}
               inputClassNames={styles.input}
               buttonLabel="Submit"
-            />
+            >
+              <HoneypotField
+                value={honeypotValue}
+                handleChange={setHoneypotValue}
+              />
+            </SubmissionForm>
           </div>
         </div>
       )}
