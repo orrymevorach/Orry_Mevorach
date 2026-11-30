@@ -1,16 +1,15 @@
 import React from 'react';
-import { Helmet } from 'react-helmet';
+import NextHead from 'next/head';
 
+// Next.js adds the charset meta tag itself, and the lang attribute is set on
+// <html> in pages/_document.js.
 export default function Head({ title = '' }) {
+  const pageTitle = `Orry Mevorach | ${title || 'Freelance Web Developer'}`;
+
   return (
-    <Helmet
-      htmlAttributes={{
-        lang: 'en',
-      }}
-    >
-      <meta charset="UTF-8" />
+    <NextHead>
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+      <meta httpEquiv="X-UA-Compatible" content="ie=edge" />
       <meta
         name="description"
         content="Orry is a freelance web developer, who specializes with JavaScript and React, located in Toronto, ON."
@@ -19,7 +18,7 @@ export default function Head({ title = '' }) {
         name="keywords"
         content="Freelance web developer, web developer, toronto, frontend developer, senior frontend developer, react, contentful, next.js, contractor"
       />
-      <title>Orry Mevorach | {title || 'Freelance Web Developer'}</title>
+      <title>{pageTitle}</title>
 
       {/* Icon */}
       <link
@@ -33,6 +32,6 @@ export default function Head({ title = '' }) {
         type="text/css"
         href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
       />
-    </Helmet>
+    </NextHead>
   );
 }

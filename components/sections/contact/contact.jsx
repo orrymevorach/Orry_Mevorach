@@ -30,7 +30,13 @@ export default function Contact() {
   const [honeypotValue, setHoneypotValue] = useState('');
   // The time the form first rendered in the visitor's browser. The server rejects
   // submissions sent within a few seconds of this, which only a bot can do.
-  const formRenderedAtRef = useRef(Date.now());
+  const formRenderedAtRef = useRef(null);
+
+  // Runs once after the form first renders in the browser. Records the time so
+  // the submission can tell the server how long the visitor spent on the form.
+  useEffect(() => {
+    formRenderedAtRef.current = Date.now();
+  }, []);
 
   const initialState = {
     name: '',
@@ -108,7 +114,7 @@ export default function Contact() {
         <Loader />
       ) : (
         <div className={styles['content-container']}>
-          <h2 className={styles.heading}>Let's Chat!</h2>
+          <h2 className={styles.heading}>Let&apos;s Chat!</h2>
           <p className={styles['description-text']}>
             Tell me a little bit about your project! I will get back to you
             shortly, and we can discuss the project in more detail.

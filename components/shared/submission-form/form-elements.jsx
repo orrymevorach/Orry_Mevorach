@@ -5,6 +5,15 @@ import { useState } from 'react';
 import clsx from 'clsx';
 import Input from '../input/input';
 
+const Label = ({ id, label, isRequired, labelClassNames }) => {
+  return (
+    <InputLabel className={clsx(styles.inputLabel, labelClassNames)} id={id}>
+      {label}
+      {isRequired && <span style={{ color: 'red' }}>*</span>}
+    </InputLabel>
+  );
+};
+
 export default function GetFormElement({
   type,
   label,
@@ -22,14 +31,6 @@ export default function GetFormElement({
   items = [],
 }) {
   const [wordCount, setWordCount] = useState(0); // used for textarea
-  const Label = ({ id, label }) => {
-    return (
-      <InputLabel className={clsx(styles.inputLabel, labelClassNames)} id={id}>
-        {label}
-        {required && <span style={{ color: 'red' }}>*</span>}
-      </InputLabel>
-    );
-  };
   switch (type) {
     case 'row':
       return (
@@ -50,7 +51,12 @@ export default function GetFormElement({
         <div
           className={clsx(styles.formFieldContainer, inputContainerClassNames)}
         >
-          <Label label={label} id={id} required={required} />
+          <Label
+            label={label}
+            id={id}
+            isRequired={required}
+            labelClassNames={labelClassNames}
+          />
           <Select
             required={required}
             id={`${id}-label`}
@@ -73,7 +79,14 @@ export default function GetFormElement({
         <div
           className={clsx(styles.formFieldContainer, inputContainerClassNames)}
         >
-          {label && <Label label={label} id={id} required={required} />}
+          {label && (
+            <Label
+              label={label}
+              id={id}
+              isRequired={required}
+              labelClassNames={labelClassNames}
+            />
+          )}
           <Input
             handleChange={e => handleChange(e.target.value)}
             placeholder={placeholder}
@@ -86,7 +99,14 @@ export default function GetFormElement({
     case 'textarea':
       return (
         <div className={styles.formFieldContainer}>
-          {label && <Label label={label} id={id} required={required} />}
+          {label && (
+            <Label
+              label={label}
+              id={id}
+              isRequired={required}
+              labelClassNames={labelClassNames}
+            />
+          )}
           <Input
             type="textarea"
             value={value}
@@ -111,7 +131,12 @@ export default function GetFormElement({
         <div
           className={clsx(styles.formFieldContainer, inputContainerClassNames)}
         >
-          <Label label={label} id={id} required={required} />
+          <Label
+            label={label}
+            id={id}
+            isRequired={required}
+            labelClassNames={labelClassNames}
+          />
           <Input
             handleChange={e => handleChange(e.target.value)}
             value={value}

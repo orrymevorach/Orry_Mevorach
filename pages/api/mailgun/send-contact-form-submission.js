@@ -55,6 +55,18 @@ function isRandomCharacterString(text) {
   return lowerToUpperSwitchCount >= 3;
 }
 
+// Visitors control every form value, so convert HTML characters to text before
+// putting them in the email. Otherwise a visitor could add links, images or
+// fake content to the email you receive.
+function escapeHtml(text) {
+  return String(text ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 // Returns the reason a submission looks like spam, or null when it looks real.
 function getSpamReason({ fields, honeypotValue, formRenderedAt }) {
   if (honeypotValue) return 'hidden field was filled';
@@ -129,8 +141,8 @@ export default async function handler(req, res) {
       .map(
         ([key, value]) => `
           <div style="margin: 10px 0;">
-            <p style="color:#2f2f2f;text-transform:lowercase;font-size:14px;margin:0;">${key}</p>
-            <p style="font-size:16px;margin:0;">${value}</p>
+            <p style="color:#2f2f2f;text-transform:lowercase;font-size:14px;margin:0;">${escapeHtml(key)}</p>
+            <p style="font-size:16px;margin:0;">${escapeHtml(value)}</p>
           </div>`
       )
       .join('');
@@ -138,7 +150,7 @@ export default async function handler(req, res) {
     const htmlBody = `
       <div style="width:550px;margin:0 auto;display:block">
         <h2 style="font-family:Open Sans,Helvetica Neue,Helvetica,Arial,sans-serif;font-size:24px">
-          ${title || 'New Portfolio Site Submission'}
+          ${escapeHtml(title || 'New Portfolio Site Submission')}
         </h2>
         ${fieldData}
         <img 

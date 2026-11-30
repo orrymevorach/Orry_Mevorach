@@ -29,7 +29,7 @@ export default function About() {
         <img src={`${s3}/skateboard.png`} alt="" />
       </div>
       <div className={styles.textContainer} ref={ref}>
-        <h2 className={styles.title}>Hey, I'm Orry!</h2>
+        <h2 className={styles.title}>Hey, I&apos;m Orry!</h2>
         <p>
           I am a web developer based in Toronto, Canada. I have{' '}
           {yearsOfExperience}+ years of experience in the industry, working in
@@ -41,7 +41,7 @@ export default function About() {
           skills in the process. I build hand-coded websites using Javascript,
           which means every website I build is 100% customizable.
         </p>
-        <p className={styles['work-together']}>Let's work together.</p>
+        <p className={styles['work-together']}>Let&apos;s work together.</p>
         <div className={styles['button-container']}>
           <Button
             classNames={styles['about-buttons']}
